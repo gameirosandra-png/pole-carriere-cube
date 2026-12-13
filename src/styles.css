@@ -3406,3 +3406,123 @@ textarea {
     grid-column: 1 / -1;
   }
 }
+
+/* ---------- Page publique du simulateur (DA École Cube) ---------- */
+.simu-public {
+  min-height: 100vh;
+  background: var(--brume);
+  font-family: Inter, system-ui, sans-serif;
+}
+.simu-hero {
+  position: relative;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 16px 0;
+}
+.simu-hero-carte {
+  background: var(--violet);
+  color: #fff;
+  padding: 32px 36px 30px;
+  clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 0 100%);
+  max-width: 760px;
+}
+.simu-hero-carte h1 {
+  font-family: Outfit, Inter, sans-serif;
+  font-weight: 400;
+  font-size: clamp(30px, 5vw, 44px);
+  line-height: 1.1;
+  margin: 6px 0 12px;
+}
+.simu-hero-carte p {
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 0;
+  max-width: 640px;
+}
+.simu-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px !important;
+  font-weight: 600;
+  opacity: 0.85;
+}
+.simu-promesses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+}
+.simu-promesses li {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.simu-carre {
+  position: absolute;
+  left: min(744px, calc(100% - 64px));
+  bottom: -20px;
+  width: 64px;
+  height: 64px;
+  background: var(--orange);
+}
+.simu-corps {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 16px 8px;
+}
+.simu-corps .simulateur {
+  background: #fff;
+}
+.simulateur-metier select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon);
+  font: inherit;
+  background: #fff;
+}
+.simulateur-source-marche {
+  font-size: 12px;
+  color: var(--encre-douce);
+  margin: 6px 0 0;
+}
+.simu-cta {
+  margin-top: 24px;
+  background: var(--violet-nuit);
+  color: #fff;
+  padding: 22px 26px;
+  border-left: 8px solid var(--orange);
+}
+.simu-cta h2 {
+  font-family: Outfit, Inter, sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  margin: 0 0 6px;
+}
+.simu-cta p {
+  margin: 0;
+  line-height: 1.5;
+}
+.simu-pied {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+  font-size: 13px;
+  color: var(--encre-douce);
+}
+.simu-pied p {
+  margin: 4px 0;
+}
+@media (max-width: 640px) {
+  .simu-hero-carte {
+    padding: 24px 20px;
+  }
+  .simu-carre {
+    width: 40px;
+    height: 40px;
+  }
+}

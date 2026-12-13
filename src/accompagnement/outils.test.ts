@@ -274,3 +274,22 @@ describe("méthode ADN à l'échelle de la cohorte", () => {
     expect(confianceMoyenne(demo.apprenants)).toBe(2.8);
   });
 });
+
+describe("simulateur public : tous les métiers", async () => {
+  const { METIERS_FREELANCE, situerTjm } = await import("./metiersFreelance");
+  it("couvre No-Code, IA et Growth avec des fourchettes sourcées", () => {
+    const ids = METIERS_FREELANCE.map((m) => m.id);
+    expect(ids).toContain("productBuilder");
+    expect(ids).toContain("consultantIA");
+    expect(ids).toContain("growth");
+    for (const m of METIERS_FREELANCE) {
+      expect(m.tjmMin < m.tjmMax).toBe(true);
+      expect(m.sources.length > 0).toBe(true);
+    }
+  });
+  it("situe un TJM dans la fourchette du métier choisi", () => {
+    const growth = METIERS_FREELANCE.find((m) => m.id === "growth")!;
+    expect(situerTjm(330, growth)).toBe("dans");
+    expect(situerTjm(250, growth)).toBe("sous");
+  });
+});

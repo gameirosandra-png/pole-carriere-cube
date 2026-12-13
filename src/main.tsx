@@ -9,7 +9,9 @@ import "./styles.css";
 // Un lien de fiche candidat (#candidat=…) ouvre la fiche seule, sans l'outil interne.
 const ficheCandidat = window.location.hash.startsWith("#candidat=");
 // #simulateur-freelance : le simulateur seul, comme un module à intégrer (page de l'école, iframe).
-const simulateurSeul = window.location.hash === "#simulateur-freelance";
+const simulateurSeul =
+  window.location.hash === "#simulateur-freelance" || /^\/simulateur\/?$/.test(window.location.pathname);
+if (simulateurSeul) document.title = "Simulateur freelance · École Cube";
 
 // Un autre lien de fiche collé dans le même onglet : on recharge pour l'afficher.
 window.addEventListener("hashchange", () => {
@@ -22,9 +24,7 @@ createRoot(document.getElementById("root")!).render(
     {ficheCandidat ? (
       <PageFicheCandidat fiche={lireFicheDepuisHash(window.location.hash)} />
     ) : simulateurSeul ? (
-      <main>
-        <PageSimulateur autonome />
-      </main>
+      <PageSimulateur autonome />
     ) : (
       <App />
     )}

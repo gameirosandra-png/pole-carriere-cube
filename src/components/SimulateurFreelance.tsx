@@ -10,6 +10,7 @@ import {
   simulerDepuisTjm,
   type HypothesesFreelance,
 } from "../accompagnement/freelance";
+import { METIERS_FREELANCE, situerTjm } from "../accompagnement/metiersFreelance";
 
 type Mode = "revenu" | "tjm";
 
@@ -52,14 +53,25 @@ const CURSEURS: Curseur[] = [
  * Simulateur de revenus freelance, côté apprenant : il fait ses propres essais
  * (« je veux 3 000 € net, combien de jours, quel TJM ? »). Utilisable seul, comme un module à intégrer.
  */
-export function SimulateurFreelance({ posteVise = "Product Builder" }: { posteVise?: string }) {
+export function SimulateurFreelance({
+  posteVise = "Product Builder",
+  choixMetier = false,
+}: {
+  posteVise?: string;
+  /** Page publique : l'apprenant choisit son métier (toutes formations). */
+  choixMetier?: boolean;
+}) {
   const [mode, setMode] = useState<Mode>("revenu");
+  const [metierId, setMetierId] = useState(METIERS_FREELANCE[0].id);
   const [h, setH] = useState<HypothesesFreelance>(HYPOTHESES_DEFAUT);
   const [tjmChoisi, setTjmChoisi] = useState(350);
   const maj = <K extends keyof HypothesesFreelance>(cle: K, v: HypothesesFreelance[K]) => setH((x) => ({ ...x, [cle]: v }));
 
   const s = mode === "revenu" ? simulerDepuisRevenu(h) : simulerDepuisTjm(h, tjmChoisi);
-  const marche = positionMarche(s.tjm, devinerPoste(posteVise));
+  const metier = METIERS_FREELANCE.find((m) => m.id === metierId) ?? METIERS_FREELANCE[0];
+  const marche = choixMetier
+    ? { position: situerTjm(s.tjm, metier), min: metier.tjmMin, max: metier.tjmMax, libelle: metier.libelle }
+    : positionMarche(s.tjm, devinerPoste(posteVise));
   const r = s.repartition;
   const total = Math.max(1, r.cotisations + r.impot + r.frais + Math.max(0, r.net));
   const part = (n: number) => `${Math.max(0, (n / total) * 100)}%`;
@@ -77,6 +89,19 @@ export function SimulateurFreelance({ posteVise = "Product Builder" }: { posteVi
 
       <div className="simulateur-grille">
         <div className="simulateur-reglages">
+          {choixMetier && (
+            <label className="champ simulateur-metier">
+              <span>Mon métier visé</span>
+              <select value={metierId} onChange={(e) => setMetierId(e.target.value)} aria-label="Métier visé">
+                {METIERS_FREELANCE.map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {m.libelle}
+                  </option>
+                ))}
+              </select>
+              <small className="secondaire">Formations : {metier.formations}</small>
+            </label>
+          )}
           {mode === "revenu" ? (
             <label className="champ simulateur-principal">
               <span>Ce que je veux dans ma poche chaque mois</span>
@@ -219,6 +244,20 @@ export function SimulateurFreelance({ posteVise = "Product Builder" }: { posteVi
                 ? `Au-dessus du marché junior ${marche.libelle.toLowerCase()} (${marche.min} à ${marche.max} €/jour) : facture plus de jours, baisse tes frais, ou vise un revenu plus progressif.`
                 : `Sous le marché junior ${marche.libelle.toLowerCase()} (${marche.min} à ${marche.max} €/jour) : tu peux viser plus haut.`}
           </p>
+          {choixMetier && (
+            <p className="simulateur-source-marche">
+              Fourchette junior observée en 2026 :{" "}
+              {metier.sources.map((src, i) => (
+                <span key={src.url}>
+                  {i > 0 && " · "}
+                  <a href={src.url} target="_blank" rel="noreferrer">
+                    {src.nom}
+                  </a>
+                </span>
+              ))}
+              . Un ordre de grandeur, pas un tarif imposé : ton expérience d'avant compte.
+            </p>
+          )}
           {s.depassePlafond && (
             <p className="simulateur-alerte">
               Plus de {euros(MICRO_2026.plafondCA)} par an : au-delà, la micro-entreprise ne suffit plus. Une société
@@ -251,10 +290,11 @@ export function SimulateurFreelance({ posteVise = "Product Builder" }: { posteVi
   );
 }
 
-/** Page « Simulateur freelance » : dans le menu de l'outil, ou seule (#simulateur-freelance) pour être intégrée ailleurs. */
+/** Page « Simulateur freelance » dans le menu de l'outil interne. */
 export function PageSimulateur({ autonome = false }: { autonome?: boolean }) {
+  if (autonome) return <PageSimulateurPublique />;
   return (
-    <section className={autonome ? "page-simulateur" : undefined} aria-labelledby="titre-simulateur">
+    <section aria-labelledby="titre-simulateur">
       <header className="entete-page">
         <p className="fc-sur-titre">Outil apprenant · à faire en séance ou en autonomie</p>
         <h1 id="titre-simulateur">Simulateur freelance</h1>
@@ -265,5 +305,59 @@ export function PageSimulateur({ autonome = false }: { autonome?: boolean }) {
       </header>
       <SimulateurFreelance />
     </section>
+  );
+}
+
+/**
+ * Page publique (/simulateur ou #simulateur-freelance), à partager aux apprenants et alumni
+ * de toutes les formations, par exemple depuis la boîte à outils Grimp.
+ * Aucun compte, aucune donnée enregistrée : tout se calcule dans le navigateur.
+ */
+export function PageSimulateurPublique() {
+  return (
+    <div className="simu-public">
+      <header className="simu-hero">
+        <div className="simu-hero-carte">
+          <p className="simu-eyebrow">École Cube · Pôle carrière</p>
+          <h1 id="titre-simulateur">Combien facturer en freelance ?</h1>
+          <p>
+            Tu sors d'une formation No-Code, IA, Growth ou d'un parcours compétences et tu envisages le freelance ? Indique
+            ce que tu veux gagner chaque mois : le simulateur te donne ton TJM, le nombre de jours à facturer et ce que
+            coûtent les cotisations.
+          </p>
+          <ul className="simu-promesses">
+            <li>Gratuit, sans compte</li>
+            <li>Rien n'est enregistré</li>
+            <li>Chiffres 2026 sourcés</li>
+          </ul>
+        </div>
+        <span className="simu-carre" aria-hidden="true" />
+      </header>
+
+      <main className="simu-corps" aria-labelledby="titre-simulateur">
+        <SimulateurFreelance choixMetier />
+
+        <section className="simu-cta">
+          <div>
+            <h2>Une question sur ton projet freelance ?</h2>
+            <p>
+              Écris-moi sur Grimp : <strong>Tableau de bord › Besoin d'accompagnement ?</strong> Dis-moi ton métier, ton
+              TJM simulé et ce qui te bloque, je te réponds par écrit.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer className="simu-pied">
+        <p>
+          Outil conçu par <strong>Sandra Gameiro</strong>, responsable carrière à l'École Cube. Mis à disposition des
+          apprenants et alumni de l'école.
+        </p>
+        <p className="secondaire">
+          Aucune donnée personnelle collectée ni conservée : les calculs restent dans ton navigateur. Estimation
+          indicative, pas un conseil juridique ou fiscal.
+        </p>
+      </footer>
+    </div>
   );
 }
