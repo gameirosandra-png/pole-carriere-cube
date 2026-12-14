@@ -72,6 +72,22 @@ Je suis apprenante Product Builder No-Code à l'École Cube, donc je connais ce 
 - Récap et relances envoyés à l'équipe en un clic, mais pas encore programmés ni adressés aux vrais destinataires.
 - La qualité de la voix de la démo dépend du navigateur (meilleure sur Edge).
 
+## Auto-évaluation du profil (page publique)
+
+**[pole-carriere-cube.vercel.app/auto-evaluation](https://pole-carriere-cube.vercel.app/auto-evaluation)**, à mettre dans la boîte à outils Grimp.
+
+L'apprenant dépose le PDF de son profil LinkedIn (ou colle son texte) et l'adresse de sa landing page. L'IA (Claude Sonnet 5.5) note 8 critères de 1 à 4 (titre, résumé, projets, preuves, proposition de valeur, preuves sur la page, appel à l'action, cohérence), rend une note sur 100, 3 actions prioritaires avec des exemples à copier, un titre LinkedIn et une proposition de valeur réécrits. Le but : que chacun s'améliore seul, et que les rendez-vous servent aux vrais blocages.
+
+| Choix | Pourquoi |
+| --- | --- |
+| LinkedIn jamais lu automatiquement | Interdit par les conditions de LinkedIn : seul ce que la personne dépose est analysé |
+| Analyse dans une fonction Supabase (`supabase/functions/auto-evaluation`) | La clé IA reste côté serveur, déjà en place pour la veille d'Hélice |
+| Mail du compte Grimp obligatoire | Réserve l'outil à la communauté Cube et permet un plafond par personne (3 par jour, 8 par mois), plus 100 analyses par jour au total |
+| Rien du contenu n'est stocké | Seul un compteur (empreinte du mail, date, tokens) est gardé dans `auto_eval_usages`, à purger en fin de contrat |
+| Landing page lue côté serveur, adresses publiques seulement | Protection contre les requêtes vers des adresses internes ; les pages Lovable ou Bolt (JavaScript) se collent en texte |
+
+Logique testée dans `src/autoEvaluation.test.ts`, parcours vérifié par `e2e/auto-evaluation.cjs` (réponse simulée). Le modèle se change sans toucher au code avec le secret `MODELE_AUTO_EVAL` de la fonction.
+
 ---
 
 # Découvrir l'app
