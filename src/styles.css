@@ -3854,3 +3854,31 @@ textarea {
     background: #fff;
   }
 }
+
+.ae-etapes {
+  background: rgba(255, 255, 255, 0.6);
+  border-left: 3px solid var(--orange);
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+}
+.ae-etapes-titre {
+  font-weight: 700;
+  margin: 0 0 0.4rem;
+}
+.ae-etapes ol {
+  margin: 0 0 0.5rem;
+  padding-left: 1.3rem;
+  line-height: 1.55;
+}
+.ae-etapes a,
+.ae-lien {
+  color: inherit;
+  text-decoration: underline;
+}
+.ae-lien {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
