@@ -1,3 +1,6 @@
 {
-  "rewrites": [{ "source": "/simulateur", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/simulateur", "destination": "/index.html" },
+    { "source": "/auto-evaluation", "destination": "/index.html" }
+  ]
 }
