@@ -176,9 +176,28 @@ export function PageAutoEvaluation() {
             </div>
             {modeLinkedin === "pdf" ? (
               <div className="ae-champ">
-                <p className="ae-aide">
-                  Sur ton profil LinkedIn (ordinateur) : bouton <strong>Plus</strong>, puis <strong>Enregistrer au format PDF</strong>.
-                </p>
+                <div className="ae-etapes">
+                  <p className="ae-etapes-titre">Récupérer le PDF de ton profil (2 minutes, sur ordinateur)</p>
+                  <ol>
+                    <li>
+                      Ouvre <a href="https://www.linkedin.com/in/me/" target="_blank" rel="noreferrer">ton profil LinkedIn</a> (ou en haut : <strong>Moi</strong> › <strong>Voir le profil</strong>).
+                    </li>
+                    <li>
+                      Sous ta photo et ton titre, clique sur <strong>Plus</strong> (parfois appelé <strong>Ressources</strong>).
+                    </li>
+                    <li>
+                      Choisis <strong>Enregistrer au format PDF</strong> : le fichier arrive dans tes Téléchargements.
+                    </li>
+                    <li>Dépose-le juste en dessous.</li>
+                  </ol>
+                  <p className="ae-aide">
+                    Sur téléphone, l'appli LinkedIn ne le propose pas : ouvre linkedin.com dans ton navigateur en « version ordinateur ». Pas de bouton PDF ?{" "}
+                    <button type="button" className="ae-lien" onClick={() => setModeLinkedin("texte")}>
+                      Colle plutôt le texte de ton profil
+                    </button>
+                    .
+                  </p>
+                </div>
                 <label className="ae-depot">
                   <input type="file" accept="application/pdf,.pdf" onChange={(e) => choisirPdf(e.target.files?.[0])} />
                   <span>{pdf ? `📄 ${pdf.nom}` : "Choisir le PDF de ton profil"}</span>
@@ -191,7 +210,7 @@ export function PageAutoEvaluation() {
                   rows={7}
                   value={linkedinTexte}
                   onChange={(e) => setLinkedinTexte(e.target.value)}
-                  placeholder="Colle ton titre, ta section Infos, tes expériences et tes projets."
+                  placeholder="Sur ton profil, sélectionne tout (Ctrl+A ou Cmd+A), copie, puis colle ici. Pense à retirer ton téléphone."
                 />
               </label>
             )}
