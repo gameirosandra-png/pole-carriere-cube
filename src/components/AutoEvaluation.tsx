@@ -275,7 +275,7 @@ export function PageAutoEvaluation() {
         </p>
         <p className="secondaire">
           LinkedIn n'est jamais consulté automatiquement : seul ce que tu déposes est analysé. Avis indicatif généré par une IA, à
-          relire avec ton jugement. 3 analyses par jour et 8 par mois et par personne.
+          relire avec ton jugement. 1 analyse par jour et 3 par mois et par personne : prends le temps d'appliquer les conseils entre deux.
         </p>
       </footer>
     </div>

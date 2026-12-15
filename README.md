@@ -82,7 +82,7 @@ L'apprenant dépose le PDF de son profil LinkedIn (ou colle son texte) et l'adre
 | --- | --- |
 | LinkedIn jamais lu automatiquement | Interdit par les conditions de LinkedIn : seul ce que la personne dépose est analysé |
 | Analyse dans une fonction Supabase (`supabase/functions/auto-evaluation`) | La clé IA reste côté serveur, déjà en place pour la veille d'Hélice |
-| Mail du compte Grimp obligatoire | Réserve l'outil à la communauté Cube et permet un plafond par personne (3 par jour, 8 par mois), plus 100 analyses par jour au total |
+| Mail du compte Grimp obligatoire | Réserve l'outil à la communauté Cube et permet un plafond par personne (1 par jour, 3 par mois), plus 30 analyses par jour au total |
 | Rien du contenu n'est stocké | Seul un compteur (empreinte du mail, date, tokens) est gardé dans `auto_eval_usages`, à purger en fin de contrat |
 | Landing page lue côté serveur, adresses publiques seulement | Protection contre les requêtes vers des adresses internes ; les pages Lovable ou Bolt (JavaScript) se collent en texte |
 
