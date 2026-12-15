@@ -107,7 +107,7 @@ describe("lireResultat", () => {
 describe("plafondAtteint", () => {
   const zero = { aujourdhuiGlobal: 0, personne24h: 0, personne30j: 0 };
   it("laisse passer sous les plafonds", () => expect(plafondAtteint(zero)).toBeNull());
-  it("bloque au plafond global du jour", () => expect(plafondAtteint({ ...zero, aujourdhuiGlobal: 100 })).toContain("plafond du jour"));
-  it("bloque à 3 analyses par personne et par jour", () => expect(plafondAtteint({ ...zero, personne24h: 3 })).toContain("3 analyses"));
-  it("bloque à 8 analyses par personne sur 30 jours", () => expect(plafondAtteint({ ...zero, personne30j: 8 })).toContain("8 analyses du mois"));
+  it("bloque au plafond global du jour", () => expect(plafondAtteint({ ...zero, aujourdhuiGlobal: 30 })).toContain("plafond du jour"));
+  it("bloque à 1 analyse par personne et par jour", () => expect(plafondAtteint({ ...zero, personne24h: 1 })).toContain("analyse du jour"));
+  it("bloque à 3 analyses par personne sur 30 jours", () => expect(plafondAtteint({ ...zero, personne30j: 3 })).toContain("3 analyses du mois"));
 });

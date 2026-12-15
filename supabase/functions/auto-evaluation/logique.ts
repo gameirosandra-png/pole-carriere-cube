@@ -326,7 +326,7 @@ Règles d'écriture :
 
 // ---------- Plafonds d'usage ----------
 
-export const PLAFONDS = { parJourGlobal: 100, parPersonneJour: 3, parPersonne30j: 8 };
+export const PLAFONDS = { parJourGlobal: 30, parPersonneJour: 1, parPersonne30j: 3 };
 
 /** Décide si une nouvelle analyse est permise, à partir des compteurs lus dans auto_eval_usages. */
 export function plafondAtteint(
@@ -335,7 +335,9 @@ export function plafondAtteint(
 ): string | null {
   if (c.aujourdhuiGlobal >= p.parJourGlobal) return "L'outil a atteint son plafond du jour. Réessaie demain.";
   if (c.personne24h >= p.parPersonneJour)
-    return `Tu as déjà fait ${p.parPersonneJour} analyses aujourd'hui. Applique les conseils, puis reviens demain pour mesurer tes progrès.`;
+    return p.parPersonneJour > 1
+      ? `Tu as déjà fait ${p.parPersonneJour} analyses aujourd'hui. Applique les conseils, puis reviens demain pour mesurer tes progrès.`
+      : "Tu as déjà fait ton analyse du jour. Applique les conseils, puis reviens demain pour mesurer tes progrès.";
   if (c.personne30j >= p.parPersonne30j)
     return `Tu as utilisé tes ${p.parPersonne30j} analyses du mois. Écris-moi sur Grimp si tu veux un avis sur ta dernière version.`;
   return null;
