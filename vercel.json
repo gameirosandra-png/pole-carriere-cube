@@ -1,6 +1,16 @@
 {
   "rewrites": [
     { "source": "/simulateur", "destination": "/index.html" },
-    { "source": "/auto-evaluation", "destination": "/index.html" }
+    { "source": "/auto-evaluation", "destination": "/index.html" },
+    { "source": "/reponse/:jeton", "destination": "/reponse.html" }
+  ],
+  "headers": [
+    {
+      "source": "/reponse/:jeton",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Referrer-Policy", "value": "no-referrer" }
+      ]
+    }
   ]
 }
